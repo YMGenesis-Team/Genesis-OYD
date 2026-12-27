@@ -1,0 +1,95 @@
+{
+  "id": "oyd",
+  "name": "OYD (Original Yandex Design)",
+  "version": "0.1.0",
+  "apiVersion": 1,
+  "platform": "both",
+  "main": "main.js",
+  "icon": "icon.svg",
+  "description": "Заменяет иконки, обложку «Мне нравится» и элементы интерфейса на оригинальные из приложения Яндекс Музыки. Работает на Windows и Android. Все опции выключены по умолчанию.",
+  "author": "YMGenesis Team",
+  "homepage": "https://github.com/YMGenesis-Team/Genesis-OYD",
+  "minAppVersion": "1.22.0",
+  "permissions": ["ui.css", "ui.settings"],
+  "networkDomains": [],
+  "styles": [],
+  "settingsSchema": [
+    {
+      "key": "likesSection",
+      "type": "section",
+      "label": "Мне нравится"
+    },
+    {
+      "key": "likedCoverEnabled",
+      "type": "toggle",
+      "label": "Обложка «Мне нравится» из Яндекс Музыки",
+      "description": "Заменяет обложку на странице «Мне нравится», в «Коллекции» и на главном экране мобильной версии.",
+      "default": false
+    },
+    {
+      "key": "likedCoverInSidebar",
+      "type": "toggle",
+      "label": "Заменять иконку и в сайдбаре",
+      "description": "Показывает мини-обложку «Мне нравится» вместо иконки сердца в боковой панели на ПК.",
+      "default": false,
+      "visibleIf": { "key": "likedCoverEnabled", "equals": true }
+    },
+    {
+      "key": "transportSection",
+      "type": "section",
+      "label": "Управление плеером"
+    },
+    {
+      "key": "transportIconsEnabled",
+      "type": "toggle",
+      "label": "Кнопки управления (Play, Pause, Next, Prev, Shuffle, Repeat)",
+      "description": "Подменяет иконки управления воспроизведением на оригинальные SVG из папки assets/transport/.",
+      "default": false
+    },
+    {
+      "key": "likeDislikeIconsEnabled",
+      "type": "toggle",
+      "label": "Иконки лайка и дизлайка",
+      "description": "Подменяет иконки сердца и разбитого сердца на файлы из assets/player/.",
+      "default": false
+    },
+    {
+      "key": "playerExtrasIconsEnabled",
+      "type": "toggle",
+      "label": "Дополнительные кнопки плеера",
+      "description": "Громкость, очередь, тексты, эквалайзер, устройства, полный экран из assets/player/.",
+      "default": false
+    },
+    {
+      "key": "navSection",
+      "type": "section",
+      "label": "Навигация и брендинг"
+    },
+    {
+      "key": "navIconsEnabled",
+      "type": "toggle",
+      "label": "Иконки разделов",
+      "description": "Сайдбар на ПК и нижняя панель навигации на Android из assets/nav/.",
+      "default": false
+    },
+    {
+      "key": "brandLogoEnabled",
+      "type": "toggle",
+      "label": "Логотип в сайдбаре",
+      "description": "Заменяет верхний логотип GENESIS в боковой панели на assets/brand/logo.*.",
+      "default": false
+    },
+    {
+      "key": "miscSection",
+      "type": "section",
+      "label": "Прочие иконки"
+    },
+    {
+      "key": "uiIconsEnabled",
+      "type": "toggle",
+      "label": "Прочие UI-иконки",
+      "description": "Поиск, меню, закрепление, загрузка, скачивание, шеринг и др. из assets/ui/.",
+      "default": false
+    }
+  ]
+}
