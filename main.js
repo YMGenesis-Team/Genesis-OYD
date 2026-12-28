@@ -9,11 +9,47 @@
     likedCoverEnabled: false,
     likedCoverInSidebar: false,
     transportIconsEnabled: false,
+    iconTransportPlay: true,
+    iconTransportPause: true,
+    iconTransportNext: true,
+    iconTransportPrev: true,
+    iconTransportShuffle: true,
+    iconTransportRepeat: true,
     likeDislikeIconsEnabled: false,
+    iconPlayerLike: true,
+    iconPlayerDislike: true,
     playerExtrasIconsEnabled: false,
+    iconPlayerVolume: true,
+    iconPlayerQueue: true,
+    iconPlayerLyrics: true,
+    iconPlayerEq: true,
+    iconPlayerDevices: true,
+    iconPlayerFullscreen: true,
     navIconsEnabled: false,
+    iconNavWave: true,
+    iconNavForYou: true,
+    iconNavCollection: true,
+    iconNavPlaylists: true,
+    iconNavAlbums: true,
+    iconNavOffline: true,
+    iconNavSettings: true,
     brandLogoEnabled: false,
-    uiIconsEnabled: false
+    uiIconsEnabled: false,
+    iconUiSearch: true,
+    iconUiMore: true,
+    iconUiPin: true,
+    iconUiShare: true,
+    iconUiPlus: true,
+    iconUiClose: true,
+    iconUiCheck: true,
+    iconUiEdit: true,
+    iconUiTrash: true,
+    iconUiRefresh: true,
+    iconUiBack: true,
+    iconUiChevrons: true,
+    iconUiExplicit: true,
+    iconUiUser: true,
+    iconUiDisc: true
   };
 
   /* OYD_ASSETS_START */
@@ -248,9 +284,12 @@
   /**
    * Maps asset keys to selectors. Supports optional filled variant `<key>-fill`.
    */
-  function applyIconMap(rules, map) {
+  function applyIconMap(rules, map, s) {
     for (var i = 0; i < map.length; i += 1) {
       var item = map[i];
+      if (item.settingKey && s && !s[item.settingKey]) {
+        continue;
+      }
       var baseAsset = ASSETS[item.key];
       var fillAsset = item.fillKey ? ASSETS[item.fillKey] : null;
       if (baseAsset) {
@@ -296,46 +335,53 @@
     var rules = [];
     applyIconMap(rules, [
       {
+        settingKey: "iconTransportPlay",
         key: "transport/play",
         selector: '[data-genesis-icon="Play"]',
         fillKey: "transport/play-fill",
         fillSelector: '[data-genesis-icon="Play"][data-genesis-icon-weight="fill"]'
       },
       {
+        settingKey: "iconTransportPause",
         key: "transport/pause",
         selector: '[data-genesis-icon="Pause"]',
         fillKey: "transport/pause-fill",
         fillSelector: '[data-genesis-icon="Pause"][data-genesis-icon-weight="fill"]'
       },
       {
+        settingKey: "iconTransportNext",
         key: "transport/next",
         selector: '[data-genesis-icon="SkipForward"]',
         fillKey: "transport/next-fill",
         fillSelector: '[data-genesis-icon="SkipForward"][data-genesis-icon-weight="fill"]'
       },
       {
+        settingKey: "iconTransportPrev",
         key: "transport/prev",
         selector: '[data-genesis-icon="SkipBack"]',
         fillKey: "transport/prev-fill",
         fillSelector: '[data-genesis-icon="SkipBack"][data-genesis-icon-weight="fill"]'
       },
       {
+        settingKey: "iconTransportShuffle",
         key: "transport/shuffle",
         selector: '[data-genesis-icon="Shuffle"]',
         fillKey: "transport/shuffle-active",
         fillSelector: '[data-genesis-icon="Shuffle"][data-genesis-icon-weight="bold"]'
       },
       {
+        settingKey: "iconTransportRepeat",
         key: "transport/repeat",
         selector: '[data-genesis-icon="Repeat"]',
         fillKey: "transport/repeat-active",
         fillSelector: '[data-genesis-icon="Repeat"][data-genesis-icon-weight="bold"]'
       },
       {
+        settingKey: "iconTransportRepeat",
         key: "transport/repeat-one",
         selector: '[data-genesis-icon="RepeatOnce"]'
       }
-    ]);
+    ], s);
     return rules.join("\n");
   }
 
@@ -347,18 +393,20 @@
       : "";
     applyIconMap(rules, [
       {
+        settingKey: "iconPlayerLike",
         key: "player/like",
         selector: '[data-genesis-icon="Heart"]' + sidebarExclusion,
         fillKey: "player/like-fill",
         fillSelector: '[data-genesis-icon="Heart"][data-genesis-icon-weight="fill"]' + sidebarExclusion
       },
       {
+        settingKey: "iconPlayerDislike",
         key: "player/dislike",
         selector: '[data-genesis-icon="HeartBreak"]',
         fillKey: "player/dislike-fill",
         fillSelector: '[data-genesis-icon="HeartBreak"][data-genesis-icon-weight="fill"]'
       }
-    ]);
+    ], s);
     return rules.join("\n");
   }
 
@@ -366,18 +414,18 @@
     if (!s.playerExtrasIconsEnabled) return "";
     var rules = [];
     applyIconMap(rules, [
-      { key: "player/volume-mute", selector: '[data-genesis-icon="SpeakerMute"], [data-genesis-icon="SpeakerSlash"]' },
-      { key: "player/volume", selector: '[data-genesis-icon="SpeakerLow"], [data-genesis-icon="SpeakerMid"], [data-genesis-icon="SpeakerHigh"]' },
-      { key: "player/volume-low", selector: '[data-genesis-icon="SpeakerLow"]' },
-      { key: "player/volume-mid", selector: '[data-genesis-icon="SpeakerMid"]' },
-      { key: "player/volume-high", selector: '[data-genesis-icon="SpeakerHigh"]' },
-      { key: "player/queue", selector: '[data-genesis-icon="Queue"]' },
-      { key: "player/lyrics", selector: '[data-genesis-icon="Lyrics"]' },
-      { key: "player/eq", selector: '[data-genesis-icon="SlidersHorizontal"]' },
-      { key: "player/devices", selector: '[data-genesis-icon="Screencast"]' },
-      { key: "player/fullscreen", selector: '[data-genesis-icon="ArrowsOutSimple"], [data-genesis-icon="CornersOut"]' },
-      { key: "player/collapse", selector: '[data-genesis-icon="CornersIn"]' }
-    ]);
+      { settingKey: "iconPlayerVolume", key: "player/volume-mute", selector: '[data-genesis-icon="SpeakerMute"], [data-genesis-icon="SpeakerSlash"]' },
+      { settingKey: "iconPlayerVolume", key: "player/volume", selector: '[data-genesis-icon="SpeakerLow"], [data-genesis-icon="SpeakerMid"], [data-genesis-icon="SpeakerHigh"]' },
+      { settingKey: "iconPlayerVolume", key: "player/volume-low", selector: '[data-genesis-icon="SpeakerLow"]' },
+      { settingKey: "iconPlayerVolume", key: "player/volume-mid", selector: '[data-genesis-icon="SpeakerMid"]' },
+      { settingKey: "iconPlayerVolume", key: "player/volume-high", selector: '[data-genesis-icon="SpeakerHigh"]' },
+      { settingKey: "iconPlayerQueue", key: "player/queue", selector: '[data-genesis-icon="Queue"]' },
+      { settingKey: "iconPlayerLyrics", key: "player/lyrics", selector: '[data-genesis-icon="Lyrics"]' },
+      { settingKey: "iconPlayerEq", key: "player/eq", selector: '[data-genesis-icon="SlidersHorizontal"]' },
+      { settingKey: "iconPlayerDevices", key: "player/devices", selector: '[data-genesis-icon="Screencast"]' },
+      { settingKey: "iconPlayerFullscreen", key: "player/fullscreen", selector: '[data-genesis-icon="ArrowsOutSimple"], [data-genesis-icon="CornersOut"]' },
+      { settingKey: "iconPlayerFullscreen", key: "player/collapse", selector: '[data-genesis-icon="CornersIn"]' }
+    ], s);
     return rules.join("\n");
   }
 
@@ -386,24 +434,28 @@
     var rules = [];
     applyIconMap(rules, [
       {
+        settingKey: "iconNavWave",
         key: "nav/wave",
         selector: '[data-genesis-icon="Wave"]',
         fillKey: "nav/wave-fill",
         fillSelector: '[data-genesis-icon="Wave"][data-genesis-icon-weight="fill"]'
       },
       {
+        settingKey: "iconNavForYou",
         key: "nav/foryou",
         selector: '[data-genesis-icon="Compass"]',
         fillKey: "nav/foryou-fill",
         fillSelector: '[data-genesis-icon="Compass"][data-genesis-icon-weight="fill"]'
       },
       {
+        settingKey: "iconNavCollection",
         key: "nav/collection",
         selector: '[data-genesis-icon="MusicNotes"]',
         fillKey: "nav/collection-fill",
         fillSelector: '[data-genesis-icon="MusicNotes"][data-genesis-icon-weight="fill"]'
       },
       {
+        settingKey: "iconNavPlaylists",
         key: "nav/playlists",
         selector: '[data-genesis-icon="Playlist"]',
         fillKey: "nav/playlists-fill",
@@ -416,6 +468,7 @@
         fillSelector: '[data-genesis-icon="Star"][data-genesis-icon-weight="fill"]'
       },
       {
+        settingKey: "iconNavOffline",
         key: "nav/offline",
         selector: '[data-genesis-icon="DownloadSimple"]',
         fillKey: "nav/offline-fill",
@@ -434,12 +487,14 @@
         fillSelector: '[data-genesis-icon="ChartBar"][data-genesis-icon-weight="fill"]'
       },
       {
+        settingKey: "iconNavSettings",
         key: "nav/settings",
         selector: '[data-genesis-icon="GearSix"]',
         fillKey: "nav/settings-fill",
         fillSelector: '[data-genesis-icon="GearSix"][data-genesis-icon-weight="fill"]'
       },
       {
+        settingKey: "iconNavAlbums",
         key: "nav/albums",
         selector: '[data-genesis-icon="VinylRecord"]',
         fillKey: "nav/albums-fill",
@@ -451,7 +506,7 @@
         fillKey: "nav/bookmarks-fill",
         fillSelector: '[data-genesis-icon="BookmarkSimple"][data-genesis-icon-weight="fill"]'
       }
-    ]);
+    ], s);
     return rules.join("\n");
   }
 
@@ -471,27 +526,27 @@
     if (!s.uiIconsEnabled) return "";
     var rules = [];
     applyIconMap(rules, [
-      { key: "ui/search", selector: '[data-genesis-icon="MagnifyingGlass"]' },
-      { key: "ui/more-vertical", selector: '[data-genesis-icon="DotsThreeVertical"]' },
-      { key: "ui/more", selector: '[data-genesis-icon="DotsThree"]' },
-      { key: "ui/pin", selector: '[data-genesis-icon="PushPin"]' },
-      { key: "ui/share", selector: '[data-genesis-icon="ShareNetwork"]' },
-      { key: "ui/plus", selector: '[data-genesis-icon="Plus"]' },
-      { key: "ui/close", selector: '[data-genesis-icon="X"]' },
-      { key: "ui/check", selector: '[data-genesis-icon="Check"]' },
-      { key: "ui/edit", selector: '[data-genesis-icon="PencilSimple"]' },
-      { key: "ui/trash", selector: '[data-genesis-icon="Trash"]' },
-      { key: "ui/refresh", selector: '[data-genesis-icon="ArrowClockwise"]' },
-      { key: "ui/back", selector: '[data-genesis-icon="ArrowLeft"]' },
-      { key: "ui/chevron-right", selector: '[data-genesis-icon="CaretRight"]' },
-      { key: "ui/chevron-left", selector: '[data-genesis-icon="CaretLeft"]' },
-      { key: "ui/chevron-down", selector: '[data-genesis-icon="CaretDown"]' },
-      { key: "ui/chevron-up", selector: '[data-genesis-icon="CaretUp"]' },
-      { key: "ui/explicit", selector: '[data-genesis-icon="Warning"]' },
-      { key: "ui/user", selector: '[data-genesis-icon="User"]' },
-      { key: "ui/disc", selector: '[data-genesis-icon="Disc"]' },
+      { settingKey: "iconUiSearch", key: "ui/search", selector: '[data-genesis-icon="MagnifyingGlass"]' },
+      { settingKey: "iconUiMore", key: "ui/more-vertical", selector: '[data-genesis-icon="DotsThreeVertical"]' },
+      { settingKey: "iconUiMore", key: "ui/more", selector: '[data-genesis-icon="DotsThree"]' },
+      { settingKey: "iconUiPin", key: "ui/pin", selector: '[data-genesis-icon="PushPin"]' },
+      { settingKey: "iconUiShare", key: "ui/share", selector: '[data-genesis-icon="ShareNetwork"]' },
+      { settingKey: "iconUiPlus", key: "ui/plus", selector: '[data-genesis-icon="Plus"]' },
+      { settingKey: "iconUiClose", key: "ui/close", selector: '[data-genesis-icon="X"]' },
+      { settingKey: "iconUiCheck", key: "ui/check", selector: '[data-genesis-icon="Check"]' },
+      { settingKey: "iconUiEdit", key: "ui/edit", selector: '[data-genesis-icon="PencilSimple"]' },
+      { settingKey: "iconUiTrash", key: "ui/trash", selector: '[data-genesis-icon="Trash"]' },
+      { settingKey: "iconUiRefresh", key: "ui/refresh", selector: '[data-genesis-icon="ArrowClockwise"]' },
+      { settingKey: "iconUiBack", key: "ui/back", selector: '[data-genesis-icon="ArrowLeft"]' },
+      { settingKey: "iconUiChevrons", key: "ui/chevron-right", selector: '[data-genesis-icon="CaretRight"]' },
+      { settingKey: "iconUiChevrons", key: "ui/chevron-left", selector: '[data-genesis-icon="CaretLeft"]' },
+      { settingKey: "iconUiChevrons", key: "ui/chevron-down", selector: '[data-genesis-icon="CaretDown"]' },
+      { settingKey: "iconUiChevrons", key: "ui/chevron-up", selector: '[data-genesis-icon="CaretUp"]' },
+      { settingKey: "iconUiExplicit", key: "ui/explicit", selector: '[data-genesis-icon="Warning"]' },
+      { settingKey: "iconUiUser", key: "ui/user", selector: '[data-genesis-icon="User"]' },
+      { settingKey: "iconUiDisc", key: "ui/disc", selector: '[data-genesis-icon="Disc"]' },
       { key: "ui/sidebar-toggle", selector: '[data-genesis-icon="SidebarSimple"]' }
-    ]);
+    ], s);
     return rules.join("\n");
   }
 

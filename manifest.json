@@ -1,7 +1,7 @@
 {
   "id": "oyd",
   "name": "OYD (Original Yandex Design)",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "apiVersion": 1,
   "platform": "both",
   "main": "main.js",
@@ -47,6 +47,48 @@
       "default": false
     },
     {
+      "key": "iconTransportPlay",
+      "type": "toggle",
+      "label": "Play",
+      "default": true,
+      "visibleIf": { "key": "transportIconsEnabled", "equals": true }
+    },
+    {
+      "key": "iconTransportPause",
+      "type": "toggle",
+      "label": "Pause",
+      "default": true,
+      "visibleIf": { "key": "transportIconsEnabled", "equals": true }
+    },
+    {
+      "key": "iconTransportNext",
+      "type": "toggle",
+      "label": "Следующий трек",
+      "default": true,
+      "visibleIf": { "key": "transportIconsEnabled", "equals": true }
+    },
+    {
+      "key": "iconTransportPrev",
+      "type": "toggle",
+      "label": "Предыдущий трек",
+      "default": true,
+      "visibleIf": { "key": "transportIconsEnabled", "equals": true }
+    },
+    {
+      "key": "iconTransportShuffle",
+      "type": "toggle",
+      "label": "Перемешать",
+      "default": true,
+      "visibleIf": { "key": "transportIconsEnabled", "equals": true }
+    },
+    {
+      "key": "iconTransportRepeat",
+      "type": "toggle",
+      "label": "Повтор и повтор одного трека",
+      "default": true,
+      "visibleIf": { "key": "transportIconsEnabled", "equals": true }
+    },
+    {
       "key": "likeDislikeIconsEnabled",
       "type": "toggle",
       "label": "Иконки лайка и дизлайка",
@@ -54,11 +96,67 @@
       "default": false
     },
     {
+      "key": "iconPlayerLike",
+      "type": "toggle",
+      "label": "Лайк (сердце)",
+      "default": true,
+      "visibleIf": { "key": "likeDislikeIconsEnabled", "equals": true }
+    },
+    {
+      "key": "iconPlayerDislike",
+      "type": "toggle",
+      "label": "Дизлайк",
+      "default": true,
+      "visibleIf": { "key": "likeDislikeIconsEnabled", "equals": true }
+    },
+    {
       "key": "playerExtrasIconsEnabled",
       "type": "toggle",
       "label": "Дополнительные кнопки плеера",
       "description": "Громкость, очередь, тексты, эквалайзер, устройства, полный экран из assets/player/.",
       "default": false
+    },
+    {
+      "key": "iconPlayerVolume",
+      "type": "toggle",
+      "label": "Громкость и выключение звука",
+      "default": true,
+      "visibleIf": { "key": "playerExtrasIconsEnabled", "equals": true }
+    },
+    {
+      "key": "iconPlayerQueue",
+      "type": "toggle",
+      "label": "Очередь",
+      "default": true,
+      "visibleIf": { "key": "playerExtrasIconsEnabled", "equals": true }
+    },
+    {
+      "key": "iconPlayerLyrics",
+      "type": "toggle",
+      "label": "Тексты песен",
+      "default": true,
+      "visibleIf": { "key": "playerExtrasIconsEnabled", "equals": true }
+    },
+    {
+      "key": "iconPlayerEq",
+      "type": "toggle",
+      "label": "Эквалайзер",
+      "default": true,
+      "visibleIf": { "key": "playerExtrasIconsEnabled", "equals": true }
+    },
+    {
+      "key": "iconPlayerDevices",
+      "type": "toggle",
+      "label": "Устройства (Ynison / Cast)",
+      "default": true,
+      "visibleIf": { "key": "playerExtrasIconsEnabled", "equals": true }
+    },
+    {
+      "key": "iconPlayerFullscreen",
+      "type": "toggle",
+      "label": "Полный экран",
+      "default": true,
+      "visibleIf": { "key": "playerExtrasIconsEnabled", "equals": true }
     },
     {
       "key": "navSection",
@@ -71,6 +169,55 @@
       "label": "Иконки разделов",
       "description": "Сайдбар на ПК и нижняя панель навигации на Android из assets/nav/.",
       "default": false
+    },
+    {
+      "key": "iconNavWave",
+      "type": "toggle",
+      "label": "Моя волна",
+      "default": true,
+      "visibleIf": { "key": "navIconsEnabled", "equals": true }
+    },
+    {
+      "key": "iconNavForYou",
+      "type": "toggle",
+      "label": "Для вас",
+      "default": true,
+      "visibleIf": { "key": "navIconsEnabled", "equals": true }
+    },
+    {
+      "key": "iconNavCollection",
+      "type": "toggle",
+      "label": "Коллекция",
+      "default": true,
+      "visibleIf": { "key": "navIconsEnabled", "equals": true }
+    },
+    {
+      "key": "iconNavPlaylists",
+      "type": "toggle",
+      "label": "Плейлисты",
+      "default": true,
+      "visibleIf": { "key": "navIconsEnabled", "equals": true }
+    },
+    {
+      "key": "iconNavAlbums",
+      "type": "toggle",
+      "label": "Альбомы",
+      "default": true,
+      "visibleIf": { "key": "navIconsEnabled", "equals": true }
+    },
+    {
+      "key": "iconNavOffline",
+      "type": "toggle",
+      "label": "Скачанные",
+      "default": true,
+      "visibleIf": { "key": "navIconsEnabled", "equals": true }
+    },
+    {
+      "key": "iconNavSettings",
+      "type": "toggle",
+      "label": "Настройки",
+      "default": true,
+      "visibleIf": { "key": "navIconsEnabled", "equals": true }
     },
     {
       "key": "brandLogoEnabled",
@@ -90,6 +237,111 @@
       "label": "Прочие UI-иконки",
       "description": "Поиск, меню, закрепление, загрузка, скачивание, шеринг и др. из assets/ui/.",
       "default": false
+    },
+    {
+      "key": "iconUiSearch",
+      "type": "toggle",
+      "label": "Поиск",
+      "default": true,
+      "visibleIf": { "key": "uiIconsEnabled", "equals": true }
+    },
+    {
+      "key": "iconUiMore",
+      "type": "toggle",
+      "label": "Меню (три точки)",
+      "default": true,
+      "visibleIf": { "key": "uiIconsEnabled", "equals": true }
+    },
+    {
+      "key": "iconUiPin",
+      "type": "toggle",
+      "label": "Закрепить",
+      "default": true,
+      "visibleIf": { "key": "uiIconsEnabled", "equals": true }
+    },
+    {
+      "key": "iconUiShare",
+      "type": "toggle",
+      "label": "Поделиться",
+      "default": true,
+      "visibleIf": { "key": "uiIconsEnabled", "equals": true }
+    },
+    {
+      "key": "iconUiPlus",
+      "type": "toggle",
+      "label": "Добавить (+)",
+      "default": true,
+      "visibleIf": { "key": "uiIconsEnabled", "equals": true }
+    },
+    {
+      "key": "iconUiClose",
+      "type": "toggle",
+      "label": "Закрыть (×)",
+      "default": true,
+      "visibleIf": { "key": "uiIconsEnabled", "equals": true }
+    },
+    {
+      "key": "iconUiCheck",
+      "type": "toggle",
+      "label": "Галочка",
+      "default": true,
+      "visibleIf": { "key": "uiIconsEnabled", "equals": true }
+    },
+    {
+      "key": "iconUiEdit",
+      "type": "toggle",
+      "label": "Редактировать",
+      "default": true,
+      "visibleIf": { "key": "uiIconsEnabled", "equals": true }
+    },
+    {
+      "key": "iconUiTrash",
+      "type": "toggle",
+      "label": "Удалить",
+      "default": true,
+      "visibleIf": { "key": "uiIconsEnabled", "equals": true }
+    },
+    {
+      "key": "iconUiRefresh",
+      "type": "toggle",
+      "label": "Обновить",
+      "default": true,
+      "visibleIf": { "key": "uiIconsEnabled", "equals": true }
+    },
+    {
+      "key": "iconUiBack",
+      "type": "toggle",
+      "label": "Назад",
+      "default": true,
+      "visibleIf": { "key": "uiIconsEnabled", "equals": true }
+    },
+    {
+      "key": "iconUiChevrons",
+      "type": "toggle",
+      "label": "Стрелки (шевроны)",
+      "default": true,
+      "visibleIf": { "key": "uiIconsEnabled", "equals": true }
+    },
+    {
+      "key": "iconUiExplicit",
+      "type": "toggle",
+      "label": "Метка Explicit",
+      "default": true,
+      "visibleIf": { "key": "uiIconsEnabled", "equals": true }
+    },
+    {
+      "key": "iconUiUser",
+      "type": "toggle",
+      "label": "Профиль / исполнитель",
+      "default": true,
+      "visibleIf": { "key": "uiIconsEnabled", "equals": true }
+    },
+    {
+      "key": "iconUiDisc",
+      "type": "toggle",
+      "label": "Альбом / диск",
+      "default": true,
+      "visibleIf": { "key": "uiIconsEnabled", "equals": true }
     }
   ]
 }
