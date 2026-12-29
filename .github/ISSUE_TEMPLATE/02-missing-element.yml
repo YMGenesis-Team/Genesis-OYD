@@ -16,8 +16,8 @@ body:
     attributes:
       label: "Платформа"
       options:
-        - "Windows и Android"
-        - "Только Windows"
+        - "Все платформы (ПК и Android)"
+        - "Только ПК (Windows / Linux)"
         - "Только Android"
     validations:
       required: true
