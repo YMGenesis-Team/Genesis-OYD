@@ -10,7 +10,7 @@
   "author": "YMGenesis Team",
   "homepage": "https://github.com/YMGenesis-Team/Genesis-OYD",
   "minAppVersion": "1.22.0",
-  "permissions": ["ui.css", "ui.settings"],
+  "permissions": ["ui.slots", "ui.css", "ui.settings"],
   "networkDomains": [],
   "styles": [],
   "settingsSchema": [
@@ -33,6 +33,18 @@
       "description": "Показывает мини-обложку «Мне нравится» вместо иконки сердца в боковой панели на ПК.",
       "default": false,
       "visibleIf": { "key": "likedCoverEnabled", "equals": true }
+    },
+    {
+      "key": "typographySection",
+      "type": "section",
+      "label": "Типографика"
+    },
+    {
+      "key": "yandexFontEnabled",
+      "type": "toggle",
+      "label": "Шрифт Яндекс Музыки (YS Text / YS Display)",
+      "description": "Заменяет основной шрифт и шрифт заголовков во всём приложении на оригинальный фирменный шрифт Яндекса.",
+      "default": false
     },
     {
       "key": "transportSection",

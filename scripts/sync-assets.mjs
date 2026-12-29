@@ -7,13 +7,14 @@ const rootDir = path.resolve(__dirname, "..");
 const assetsDir = path.join(rootDir, "assets");
 const mainJsPath = path.join(rootDir, "main.js");
 
-const GROUPS = ["covers", "transport", "player", "nav", "brand", "ui"];
-const ALLOWED_EXTS = new Set([".svg", ".png", ".webp", ".jpg", ".jpeg"]);
+const GROUPS = ["covers", "transport", "player", "nav", "brand", "ui", "fonts"];
+const ALLOWED_EXTS = new Set([".svg", ".png", ".webp", ".jpg", ".jpeg", ".woff2"]);
 const MIME_BY_EXT = {
   ".png": "image/png",
   ".webp": "image/webp",
   ".jpg": "image/jpeg",
   ".jpeg": "image/jpeg",
+  ".woff2": "font/woff2",
 };
 
 const START_MARKER = "/* OYD_ASSETS_START */";
@@ -94,7 +95,7 @@ function collectAssets() {
         const mime = MIME_BY_EXT[ext] ?? "application/octet-stream";
         assets[key] = {
           url: `data:${mime};base64,${buf.toString("base64")}`,
-          color: true,
+          color: ext !== ".woff2",
         };
       }
     }
