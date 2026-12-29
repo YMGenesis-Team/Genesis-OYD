@@ -1,0 +1,31 @@
+name: "Запрос недостающего элемента Яндекс Музыки"
+description: "Предложить добавить оригинальную иконку или элемент из Яндекс Музыки"
+title: "[Элемент ЯМ] "
+labels: ["идея", "дизайн / UX", "на проверке"]
+body:
+  - type: input
+    id: element_name
+    attributes:
+      label: "Какой элемент или иконку перенести?"
+      placeholder: "Например: иконка «Коллекции» в нижней панели Android"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: platform
+    attributes:
+      label: "Платформа"
+      options:
+        - "Windows и Android"
+        - "Только Windows"
+        - "Только Android"
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: "Описание и скриншот оригинала"
+      placeholder: "Где находится этот элемент и как он выглядит в оригинальной Яндекс Музыке?"
+    validations:
+      required: true

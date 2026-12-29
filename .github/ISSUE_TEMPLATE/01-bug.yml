@@ -1,0 +1,68 @@
+name: "Ошибка отображения иконок или обложки OYD"
+description: "Иконка не подменяется, обрезается, не того цвета или отображается не на месте"
+title: "[Баг] "
+labels: ["баг", "на проверке"]
+body:
+  - type: dropdown
+    id: platform
+    attributes:
+      label: "Платформа"
+      options:
+        - "Windows"
+        - "Android"
+    validations:
+      required: true
+
+  - type: input
+    id: oyd_version
+    attributes:
+      label: "Версия OYD"
+      placeholder: "Например: 1.1.0"
+    validations:
+      required: true
+
+  - type: input
+    id: genesis_version
+    attributes:
+      label: "Версия Genesis"
+      placeholder: "Например: 1.22.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: element
+    attributes:
+      label: "Элемент интерфейса"
+      options:
+        - "Обложка «Мне нравится»"
+        - "Кнопки управления плеером"
+        - "Иконки лайка и дизлайка"
+        - "Сайдбар и навигация"
+        - "Другое"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: theme
+    attributes:
+      label: "Тема оформления"
+      options:
+        - "Тёмная"
+        - "Светлая"
+        - "Обе"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: "Описание проблемы"
+      placeholder: "Что выглядит неправильно или не подменяется?"
+    validations:
+      required: true
+
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: "Скриншот"
+      placeholder: "Перетащите скриншот сюда."

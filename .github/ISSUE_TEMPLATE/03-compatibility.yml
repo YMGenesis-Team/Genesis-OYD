@@ -1,0 +1,34 @@
+name: "Сломалось после обновления Genesis"
+description: "После обновления клиента перестала работать подмена иконок или обложки"
+title: "[Совместимость] "
+labels: ["баг", "совместимость", "на проверке"]
+body:
+  - type: input
+    id: genesis_version
+    attributes:
+      label: "Новая версия Genesis"
+      placeholder: "Например: 1.22.0"
+    validations:
+      required: true
+
+  - type: input
+    id: oyd_version
+    attributes:
+      label: "Версия OYD"
+      placeholder: "Например: 1.1.0"
+    validations:
+      required: true
+
+  - type: textarea
+    id: what_broke
+    attributes:
+      label: "Что перестало подменяться?"
+      placeholder: "Перечислите сломавшиеся иконки или элементы."
+    validations:
+      required: true
+
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: "Скриншот"
+      placeholder: "Перетащите скриншот сюда."
