@@ -235,7 +235,7 @@
       "key": "uiIconsEnabled",
       "type": "toggle",
       "label": "Прочие UI-иконки",
-      "description": "Поиск, меню, закрепление, загрузка, скачивание, шеринг и др. из assets/ui/.",
+      "description": "Поиск, меню, закрепление, загрузка, скачанные треки, Explicit (E), шеринг и др. из assets/ui/.",
       "default": false
     },
     {

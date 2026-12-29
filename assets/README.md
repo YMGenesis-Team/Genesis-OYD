@@ -17,4 +17,4 @@ node scripts/sync-assets.mjs
 - **player/**: `like`, `like-fill`, `dislike`, `dislike-fill`, `volume-mute`, `volume-low`, `volume-mid`, `volume-high`, `queue`, `lyrics`, `eq`, `devices`, `fullscreen`, `collapse`
 - **nav/**: `wave`, `wave-fill`, `foryou`, `foryou-fill`, `collection`, `collection-fill`, `playlists`, `playlists-fill`, `favorites`, `favorites-fill`, `offline`, `offline-fill`, `local`, `local-fill`, `stats`, `stats-fill`, `settings`, `settings-fill`, `albums`, `albums-fill`, `bookmarks`, `bookmarks-fill`
 - **brand/**: `logo.{svg,png,webp}`
-- **ui/**: `search`, `more-vertical`, `more`, `pin`, `share`, `plus`, `close`, `check`, `edit`, `trash`, `refresh`, `back`, `chevron-right`, `chevron-left`, `chevron-down`, `chevron-up`, `explicit`, `user`, `disc`, `sidebar-toggle`
+- **ui/**: `search`, `more-vertical`, `more`, `pin`, `share`, `plus`, `close`, `check`, `edit`, `trash`, `refresh`, `back`, `chevron-right`, `chevron-left`, `chevron-down`, `chevron-up`, `explicit`, `downloaded` *(fallback: `nav/offline`)*, `user`, `disc`, `sidebar-toggle`

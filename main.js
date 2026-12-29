@@ -542,11 +542,57 @@
       { settingKey: "iconUiChevrons", key: "ui/chevron-left", selector: '[data-genesis-icon="CaretLeft"]' },
       { settingKey: "iconUiChevrons", key: "ui/chevron-down", selector: '[data-genesis-icon="CaretDown"]' },
       { settingKey: "iconUiChevrons", key: "ui/chevron-up", selector: '[data-genesis-icon="CaretUp"]' },
-      { settingKey: "iconUiExplicit", key: "ui/explicit", selector: '[data-genesis-icon="Warning"]' },
       { settingKey: "iconUiUser", key: "ui/user", selector: '[data-genesis-icon="User"]' },
       { settingKey: "iconUiDisc", key: "ui/disc", selector: '[data-genesis-icon="Disc"]' },
       { key: "ui/sidebar-toggle", selector: '[data-genesis-icon="SidebarSimple"]' }
     ], s);
+
+    if (s.iconUiExplicit !== false) {
+      var explicitAsset = ASSETS["ui/explicit"];
+      if (explicitAsset && explicitAsset.url) {
+        var expUrl = cssUrl(explicitAsset.url);
+        rules.push([
+          "[data-genesis-explicit-badge] {",
+          "  background: transparent !important;",
+          "  color: transparent !important;",
+          "  font-size: 0 !important;",
+          "  padding: 0 !important;",
+          "  width: 18px !important;",
+          "  height: 18px !important;",
+          "  min-width: 18px !important;",
+          "  border-radius: 0 !important;",
+          "  position: relative !important;",
+          "}",
+          "[data-genesis-explicit-badge]::before {",
+          '  content: "" !important;',
+          "  display: block !important;",
+          "  width: 100% !important;",
+          "  height: 100% !important;",
+          explicitAsset.color
+            ? "  background: " + expUrl + " center / contain no-repeat !important;"
+            : [
+                "  background-color: var(--muted, currentColor) !important;",
+                "  mask-image: " + expUrl + " !important;",
+                "  -webkit-mask-image: " + expUrl + " !important;",
+                "  mask-repeat: no-repeat !important;",
+                "  -webkit-mask-repeat: no-repeat !important;",
+                "  mask-position: center !important;",
+                "  -webkit-mask-position: center !important;",
+                "  mask-size: contain !important;",
+                "  -webkit-mask-size: contain !important;"
+              ].join("\n"),
+          "}"
+        ].join("\n"));
+      }
+    }
+
+    var downloadedAsset = ASSETS["ui/downloaded"] || ASSETS["nav/offline"];
+    if (downloadedAsset) {
+      rules.push(
+        cssIconRule('[data-genesis-track-downloaded] [data-genesis-icon="ArrowDown"]', downloadedAsset)
+      );
+    }
+
     return rules.join("\n");
   }
 
